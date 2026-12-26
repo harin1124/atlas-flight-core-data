@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Entity
-@Table(name = "TBL_AIRPORT")
+@Table(name = "TBL_ARPT")
 @EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @JsonIgnoreProperties({ "airportType", "airportStat" })
@@ -37,58 +37,58 @@ public class Airport {
 	@Column(name = "ICAO_CD", length = 4, unique = true)
 	private String icaoCd;
 
-	@Column(name = "AIRPORT_KOR_NM", length = 100, nullable = false)
+	@Column(name = "ARPT_KORN_NM", length = 100, nullable = false)
 	private String airportKorNm;
 
-	@Column(name = "AIRPORT_ENG_NM", length = 100, nullable = false)
+	@Column(name = "ARPT_ENG_NM", length = 100, nullable = false)
 	private String airportEngNm;
 
-	@Column(name = "AIRPORT_NAT_NM", length = 100)
+	@Column(name = "ARPT_LCLLANG_NM", length = 100)
 	private String airportNatNm;
 
 	/**
-	 * FK: {@code TBL_AIRPORT.COUNTRY_CD} → {@code TBL_COUNTRY.COUNTRY_CD} (명세:
-	 * {@code FK_AIRPORT_COUNTRY})
+	 * FK: {@code TBL_ARPT.NTN_CD} → {@code TBL_NTN.NTN_CD} (명세:
+	 * {@code FK_ARPT_NTN})
 	 */
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "COUNTRY_CD", referencedColumnName = "COUNTRY_CD", nullable = false, foreignKey = @ForeignKey(name = "FK_AIRPORT_COUNTRY"))
+	@JoinColumn(name = "NTN_CD", referencedColumnName = "NTN_CD", nullable = false, foreignKey = @ForeignKey(name = "FK_ARPT_NTN"))
 	@JsonIgnoreProperties({ "countryLanguages", "hibernateLazyInitializer", "handler" })
 	private Country country;
 
-	@Column(name = "CITY_CD", length = 10)
+	@Column(name = "CTY_CD", length = 10)
 	private String cityCd;
 
-	@Column(name = "LATITUDE", precision = 9, scale = 6)
+	@Column(name = "LAT", precision = 9, scale = 6)
 	private BigDecimal latitude;
 
-	@Column(name = "LONGITUDE", precision = 9, scale = 6)
+	@Column(name = "LOT", precision = 9, scale = 6)
 	private BigDecimal longitude;
 
-	@Column(name = "TIMEZONE", length = 50)
+	@Column(name = "TZ", length = 50)
 	private String timezone;
 
 	/**
-	 * 논리 FK: {@code AIRPORT_TYPE_CD} → {@code TBL_COMMON_CODE} ({@code UP_CD='AIRPORT_TYPE'},
-	 * {@code CD=AIRPORT_TYPE_CD})
+	 * 논리 FK: {@code ARPT_TP_CD} → {@code TBL_CMN_CD} ({@code UP_CD='AIRPORT_TYPE'},
+	 * {@code CD=ARPT_TP_CD})
 	 */
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumnsOrFormulas({
 			@JoinColumnOrFormula(formula = @JoinFormula(value = "'AIRPORT_TYPE'", referencedColumnName = "UP_CD")),
 			@JoinColumnOrFormula(
-					column = @JoinColumn(name = "AIRPORT_TYPE_CD", referencedColumnName = "CD", nullable = false)
+					column = @JoinColumn(name = "ARPT_TP_CD", referencedColumnName = "CD", nullable = false)
 			)
 	})
 	private CommonCode airportType;
 
 	/**
-	 * 논리 FK: {@code AIRPORT_STAT_CD} → {@code TBL_COMMON_CODE} ({@code UP_CD='AIRPORT_STAT'},
-	 * {@code CD=AIRPORT_STAT_CD})
+	 * 논리 FK: {@code ARPT_STTS_CD} → {@code TBL_CMN_CD} ({@code UP_CD='AIRPORT_STAT'},
+	 * {@code CD=ARPT_STTS_CD})
 	 */
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumnsOrFormulas({
 			@JoinColumnOrFormula(formula = @JoinFormula(value = "'AIRPORT_STAT'", referencedColumnName = "UP_CD")),
 			@JoinColumnOrFormula(
-					column = @JoinColumn(name = "AIRPORT_STAT_CD", referencedColumnName = "CD", nullable = false)
+					column = @JoinColumn(name = "ARPT_STTS_CD", referencedColumnName = "CD", nullable = false)
 			)
 	})
 	private CommonCode airportStat;

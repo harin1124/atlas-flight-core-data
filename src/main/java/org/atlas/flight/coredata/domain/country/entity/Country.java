@@ -17,7 +17,7 @@ import java.util.List;
 
 @Getter
 @Entity
-@Table(name = "TBL_COUNTRY")
+@Table(name = "TBL_NTN")
 @EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Country {
@@ -26,29 +26,29 @@ public class Country {
 	@Column(name = "ID")
 	private Long id;
 
-	@Column(name = "COUNTRY_CD", length = 2, nullable = false, unique = true)
+	@Column(name = "NTN_CD", length = 2, nullable = false, unique = true)
 	private String countryCd;
 
-	@Column(name = "COUNTRY_CD3", length = 3, nullable = false, unique = true)
+	@Column(name = "NTN_CD3", length = 3, nullable = false, unique = true)
 	private String countryCd3;
 
-	@Column(name = "COUNTRY_KOR_NM", length = 100, nullable = false)
+	@Column(name = "NTN_KORN_NM", length = 100, nullable = false)
 	private String countryKorNm;
 
-	@Column(name = "COUNTRY_ENG_NM", length = 100, nullable = false)
+	@Column(name = "NTN_ENG_NM", length = 100, nullable = false)
 	private String countryEngNm;
 
-	@Column(name = "NATIONALITY_KOR_NM", length = 100)
+	@Column(name = "NTNLTY_KORN_NM", length = 100)
 	private String nationalityKorNm;
 
-	@Column(name = "NATIONALITY_ENG_NM", length = 100)
+	@Column(name = "NTNLTY_ENG_NM", length = 100)
 	private String nationalityEngNm;
 
-	@Column(name = "REGION_CD", length = 10)
+	@Column(name = "RGN_CD", length = 10)
 	private String regionCd;
 
 	@OneToMany(fetch = FetchType.LAZY)
-	@JoinColumn(name = "COUNTRY_CD", referencedColumnName = "COUNTRY_CD", insertable = false, updatable = false)
+	@JoinColumn(name = "NTN_CD", referencedColumnName = "NTN_CD", insertable = false, updatable = false)
 	private List<CountryLanguage> countryLanguages = new ArrayList<>();
 
 	@Column(name = "USE_YN", length = 1, nullable = false)

@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Entity
-@Table(name = "TBL_LANGUAGE")
+@Table(name = "TBL_LANG")
 @EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Language {
@@ -23,16 +23,16 @@ public class Language {
 	@Column(name = "ID")
 	private Long id;
 
-	@Column(name = "LANGUAGE_CD", length = 2, nullable = false, unique = true)
+	@Column(name = "LANG_CD", length = 2, nullable = false, unique = true)
 	private String languageCd;
 
-	@Column(name = "LANGUAGE_CD3", length = 3, unique = true)
+	@Column(name = "LANG_CD3", length = 3, unique = true)
 	private String languageCd3;
 
-	@Column(name = "LANGUAGE_KOR_NAME", length = 100, nullable = false)
+	@Column(name = "LANG_KORN_NM", length = 100, nullable = false)
 	private String languageKorNm;
 
-	@Column(name = "LANGUAGE_ENG_NAME", length = 100, nullable = false)
+	@Column(name = "LANG_ENG_NM", length = 100, nullable = false)
 	private String languageEngNm;
 
 	@Column(name = "RTL_YN", length = 1, nullable = false)

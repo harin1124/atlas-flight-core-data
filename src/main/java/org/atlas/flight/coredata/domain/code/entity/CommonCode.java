@@ -14,23 +14,23 @@ import java.time.LocalDateTime;
 
 @Getter
 @Entity
-@Table(name = "TBL_COMMON_CODE")
+@Table(name = "TBL_CMN_CD")
 @EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class CommonCode {
 	@EmbeddedId
 	private CommonCodeId id;
 
-	@Column(name = "CD_KOR_NM", length = 50, nullable = false)
+	@Column(name = "CD_KORN_NM", length = 50, nullable = false)
 	private String cdKorNm;
 
 	@Column(name = "CD_ENG_NM", length = 100)
 	private String cdEngNm;
 
-	@Column(name = "DESCRIPTION", length = 300)
+	@Column(name = "EXPLN", length = 300)
 	private String description;
 
-	@Column(name = "SORT_ORDER", nullable = false)
+	@Column(name = "SORT_ORD", nullable = false)
 	private int sortOrder;
 
 	@Column(name = "USE_YN", length = 1, nullable = false)

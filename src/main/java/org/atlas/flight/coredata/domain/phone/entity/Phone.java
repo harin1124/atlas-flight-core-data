@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Entity
-@Table(name = "TBL_PHONE")
+@Table(name = "TBL_TEL_CD")
 @EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Phone {
@@ -23,16 +23,16 @@ public class Phone {
 	@Column(name = "ID")
 	private Long id;
 
-	@Column(name = "COUNTRY_CD", length = 2, nullable = false)
+	@Column(name = "NTN_CD", length = 2, nullable = false)
 	private String countryCd;
 
-	@Column(name = "PHONE_CD", length = 10, nullable = false)
+	@Column(name = "TEL_CD", length = 10, nullable = false)
 	private String phoneCd;
 
 	@Column(name = "USE_YN", length = 1, nullable = false)
 	private String useYn;
 
-	@Column(name = "SORT_ORDER", nullable = false)
+	@Column(name = "SORT_ORD", nullable = false)
 	private int sortOrder;
 
 	@CreatedDate
